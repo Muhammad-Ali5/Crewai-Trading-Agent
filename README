@@ -1,0 +1,119 @@
+📈 CrewAI Trading Agent
+
+A Python-based AI trading system that analyzes stock market data in real-time and makes strategic trading decisions using LLM-powered agents. This project leverages CrewAI, Yahoo Finance API, and Gemini LLM to provide actionable insights and trading recommendations for publicly traded stocks.
+
+🏗️ Project Structure
+crewai trading agent/
+│
+├── agent/
+│   ├── analyst_agent.py      # Financial market analysis agent
+│   └── trader_agent.py       # AI stock trading agent
+│
+├── task/
+│   ├── analyse_task.py       # Task for stock analysis
+│   └── trade_task.py         # Task for trading decision
+│
+├── tools/
+│   └── stock_research_tool.py  # Utility to fetch stock data
+│
+├── crew.py                   # Orchestrates agents and tasks
+├── main.py                   # Entry point for running the project
+└── .env                      # Environment variables (API keys, configs)
+
+⚡ Features
+
+Financial Analysis Agent: Analyzes live stock data, trends, volume, and volatility.
+
+Trading Agent: Provides Buy, Sell, or Hold recommendations based on market data and indicators.
+
+Live Data Retrieval: Uses Yahoo Finance API (yfinance) to fetch stock prices and relevant metrics.
+
+LLM-Powered Agents: Utilizes Gemini LLM (gemini-2.0-flash) for natural language analysis and decision-making.
+
+Modular Design: Easy to extend with additional agents, tasks, and tools.
+
+🛠️ Technologies & Libraries
+
+Python 3.11+
+
+CrewAI
+ (Agent orchestration framework)
+
+yfinance
+ (Stock market data)
+
+python-dotenv
+ (Environment variables)
+
+Gemini LLM API
+
+💡 Setup Instructions
+
+Clone the repository
+
+git clone https://github.com/yourusername/crewai-trading-agent.git
+cd crewai-trading-agent
+
+
+Install dependencies
+
+pip install -r requirements.txt
+
+
+Create .env file
+Add your Gemini API key:
+
+GEMINI_API_KEY=your_api_key_here
+
+
+Run the main script
+
+python main.py
+
+
+You should see a summary of stock analysis and trading recommendation in the console.
+
+🧩 How It Works
+
+analyst_agent retrieves live stock data using the get_stock_price tool.
+
+analyse_task instructs the analyst agent to generate insights and trends.
+
+trader_agent evaluates these insights and makes a strategic trading recommendation (Buy/Sell/Hold).
+
+trade_task executes the decision logic.
+
+crew.py orchestrates all agents and tasks, while main.py is the entry point.
+
+📝 Example Output
+Stock: AAPL
+Price: 175.23 USD
+Change: +1.42 (+0.82%)
+
+Trading Recommendation: Buy
+- Price is rising steadily today
+- Volume is above average
+- Positive short-term trend detected
+
+📈 Future Improvements
+
+Add portfolio management features.
+
+Integrate real-time news sentiment analysis.
+
+Add risk management and stop-loss strategies.
+
+Deploy a web interface for real-time monitoring.
+
+⚠️ Notes
+
+The system relies on live Yahoo Finance data; ensure your internet connection is active.
+
+Gemini LLM API key is required to run agents.
+
+This project is for educational and demonstration purposes only; do not use it for real trading without modifications and risk management.
+
+📄 License
+
+This project is licensed under the MIT License. See LICENSE
+ for details.
